@@ -1,0 +1,36 @@
+# macOS system files
+.DS_Store
+__MACOSX/
+._*
+
+# Python cache
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# R session and temporary files
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+
+# Large genomic datasets
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.bam
+*.bai
+*.cram
+*.crai
+*.vcf.gz
+*.pileup
+*.sync
+allele_frequencies_and_coverage.txt
+
+# Computational logs
+*.log
+slurm-*.out
+
+# Local environments
+.venv/
+.env
