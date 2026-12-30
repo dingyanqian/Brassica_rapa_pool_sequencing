@@ -4,7 +4,7 @@
 This repository contains the processed genomic-relevant input files, conda environment specifications, and complete analysis scripts used in the downstream population genomic analyses for the study:
 
 **"Genomic responses to divergent temperature and pollinator selection in *Brassica rapa*"**  
-(Ding & Schiestl, *New Phytologist*, accepeted)
+(Ding & Schiestl, *New Phytologist*, https://doi.org/10.1111/nph.70977)
 
 Raw FASTQ sequence files are available through the European Nucleotide Archive (Project Number: PRJEB106602).
 
@@ -20,14 +20,14 @@ This github package includes:
 ## 1. Repository Structure
 
 ```
-0_InputData/
+0_InputFiles/
     Ne.csv
     pool_sizes.txt
     gatk_env.yml
 
 1_GeneticPopulationStructure/
-    1_pi_allsites.slurm
-    2_ΔAF.slurm
+    1_pi_allsites.slurm.txt
+    2_ΔAF.slurm.txt
     3_withinpopDiversity_grenedalf.slurm.txt
     4_Heterozygosity.R
     5_PCA.R
@@ -38,7 +38,7 @@ This github package includes:
     3_empirical_null.R
 
 3_Selection/
-    1_delta_AF/
+    1_delta_af/
         1_1_delta_af_common.R
         1_2_delta_af_classification.R
         1_3_delta_af_permutation.R
@@ -84,13 +84,19 @@ Recreate with:
 conda env create -f gatk_env.yml
 conda activate gatk_env
 ```
-what's not in the folder but important for downstream analysis:
-### **filtered_snps.vcf.gz**
+### Derived genomic inputs (not included in this repository)
+
+Due to their size, the full filtered SNP dataset and genome-wide allele-frequency and coverage matrix are not distributed through GitHub. The original Pool-seq reads are publicly available through the European Nucleotide Archive (PRJEB106602). These following two derived datasets can be generated from the raw sequencing data following the bioinformatic procedures described in the associated publication.
+
+**filtered_snps.vcf.gz**
 Filtered SNP dataset generated from pool-seq reads using GATK HaplotypeCaller,
 followed by depth/quality filtering in the publication. Used as input for all downstream analyses.
 
-### **allele_frequencies_and_coverage.txt**
+**allele_frequencies_and_coverage.txt**
 Per-SNP allele-frequency estimates and sequencing depth across all pools.
+
+This repository focuses on the downstream population genomic analyses, including genetic diversity, population structure, neutral drift simulations, selection scans and functional annotation.
+
 ---
 
 ## 3. Analysis Modules
